@@ -1,123 +1,117 @@
-<h1 align="center">Olá, eu sou o Gustavo 👋</h1>
+<div align="center">
 
-<p align="center">
-  <b>Estudante de Análise e Desenvolvimento de Sistemas na Unoeste</b><br>
-  Sistemas em C · Front-end com Bootstrap · Dados com Power BI · Liderança de projeto
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-pt-dark.svg"><img src="assets/header-pt-light.svg" alt="Gustavo Santos" width="100%"></picture>
 
-<p align="center">
-  <a href="https://www.linkedin.com/in/gustavo-santos-goes"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:gustavo.goes05@gmail.com"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail" /></a>
-  <a href="https://www.projectalpha.com.br"><img src="https://img.shields.io/badge/projectalpha.com.br-C1121F?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Alpha" /></a>
-  <a href="https://www.unoeste.br/graduacao/faculdade-de-analise-desenvolvimento-sistemas"><img src="https://img.shields.io/badge/Unoeste-1A8A20?style=for-the-badge&logo=googlescholar&logoColor=white" alt="Unoeste" /></a>
-</p>
+<a href="https://www.linkedin.com/in/gustavo-santos-goes/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img src="assets/btn-linkedin-light.svg" alt="LinkedIn"></picture></a>
+<a href="mailto:gustavo.goes.contato@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img src="assets/btn-email-light.svg" alt="E-mail"></picture></a>
+<a href="https://www.projectalpha.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg"><img src="assets/btn-site-light.svg" alt="projectalpha.com.br"></picture></a>
+<a href="https://github.com/DevNexus-ProjectAlpha"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-devnexus-dark.svg"><img src="assets/btn-devnexus-light.svg" alt="DevNexus"></picture></a>
 
----
+**Português** · [English](README.en.md)
 
-## 🙋‍♂️ Sobre mim
+</div>
 
-Estou no **2º termo de Análise e Desenvolvimento de Sistemas** na Unoeste e trabalho no setor de transporte da **Usina Cocal**. Lá eu lanço apontamentos de manutenção no **TOTVS PIMS**, confiro os dados no **Power BI** e monto os relatórios do turno. Esse contato diário com dados foi o que me puxou para a tecnologia: gosto de pegar uma informação bagunçada e transformar em algo que alguém consegue usar para decidir.
+## Sobre mim
 
-Na faculdade, sou o **líder de projeto (Scrum Master)** de uma equipe de **8 integrantes**. Divido as tarefas, acompanho os prazos, junto o código de todo mundo em uma entrega só e escrevo a documentação técnica. Também programo: em **C** no sistema desktop e em **HTML, CSS, JavaScript e Bootstrap** no site.
+Sou estudante de **Análise e Desenvolvimento de Sistemas** na Unoeste (conclusão em 2028) e estou em busca de **estágio ou primeira oportunidade em tecnologia**. Desde fevereiro de 2025, trabalho no setor de transporte da **Usina Cocal**.
 
-- 🎯 Procurando **estágio em TI** (Presidente Prudente e região)
-- 📄 Escrevo documentação de verdade: ERS pela **IEEE 830**, relatórios de instruções e roteiros de demonstração
-- 🤖 Nas horas vagas, crio **bots para Discord**
+No dia a dia da usina, registro apontamentos de manutenção no **Manfro** (do TOTVS PIMS), acompanho as pendências no **Power BI** e as Ordens de Serviço abertas a partir dos meus levantamentos, e produzo os relatórios diários de operação e manutenção do turno. Foi esse trabalho com dados que me aproximou da tecnologia: o que eu mais gosto é organizar a informação, conferir se o sistema bate com o que acontece na operação e transformar isso em relatórios que ajudam alguém a decidir.
+
+No curso, sou **Scrum Master da DevNexus**, equipe de oito integrantes do Projeto Integrador que desenvolve as soluções da Project Alpha. Divido as atividades, acompanho os prazos, integro as entregas da equipe e cuido do controle de versões no GitHub. Também respondo pela documentação técnica, incluindo a Especificação de Requisitos de Software (IEEE 830).
+
+- 📍 Narandiba/SP, com disponibilidade para Presidente Prudente e região
+- 🤖 Nas horas vagas, crio bots para Discord
 - 💬 Pode me chamar para falar de C, organização de equipe ou Power BI
 
----
+## Tecnologias
 
-## 🚀 Projeto em destaque
+### Linguagens e web
 
-<p align="center">
-  <a href="https://www.projectalpha.com.br"><img src="project-alpha-logo.png" alt="Project Alpha" height="90" /></a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://github.com/DevNexus-ProjectAlpha"><picture><source media="(prefers-color-scheme: dark)" srcset="devnexus-empilhada.png"><img src="devnexus-empilhada-clara.png" alt="DevNexus" height="70" /></picture></a>
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tec-linguagens-dark.svg"><img src="assets/tec-linguagens-light.svg" alt="C, JavaScript, HTML5, CSS3, Bootstrap"></picture>
 
-<p align="center">
-  <b>Project Alpha</b> · solução completa para uma academia em Presidente Prudente – SP<br>
-  Projeto Integrador da Unoeste, feito pela equipe <b>DevNexus</b> (8 integrantes) · <b>nota 10</b> na avaliação final
-</p>
+### Ferramentas
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>💻 <a href="https://github.com/DevNexus-ProjectAlpha/Project-alpha-Sistema-Desktop">Sistema Desktop</a></h3>
-      <p>Gestão interna da academia em <b>linguagem C</b>, com os dados gravados em <b>arquivos binários</b>.</p>
-      <ul>
-        <li>Cadastros de 9 entidades, com alterar, excluir e consultar</li>
-        <li>Matrícula, recebimento e cancelamento com cálculo de retenção</li>
-        <li>Frequência, financeiro e 7 relatórios com filtros</li>
-        <li>Histórico de versões V1.0 → V3.5 em commits</li>
-      </ul>
-      <p><b>Minha parte:</b> estrutura base, integração do código da equipe, recebimento, cancelamento, frequência, financeiro, agenda, relatórios, base de dados de teste e os relatórios de instruções que orientaram a equipe.</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>🌐 <a href="https://github.com/DevNexus-ProjectAlpha/Project-alpha-Bootstrap">Website</a></h3>
-      <p>Site da academia em <b>HTML, CSS, JavaScript e Bootstrap 5</b>, no ar em <a href="https://www.projectalpha.com.br">projectalpha.com.br</a>.</p>
-      <ul>
-        <li>Matrícula online com escolha de plano e cálculo do valor</li>
-        <li>Validação e máscaras de formulário, CEP pela API ViaCEP</li>
-        <li>Dashboard de avaliações físicas com IMC e relatório</li>
-        <li>Widget de acessibilidade e VLibras</li>
-      </ul>
-      <p><b>Minha parte:</b> adaptação do template à marca, página inicial e planos, matrícula com pagamento, dashboard de avaliações físicas, acessibilidade e deploy na Vercel com domínio próprio.</p>
-    </td>
-  </tr>
-</table>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tec-ferramentas-dark.svg"><img src="assets/tec-ferramentas-light.svg" alt="Git, GitHub, Vercel, VS Code, Postman, Figma"></picture>
 
-Antes disso, no **Projeto Integrado I**, a equipe criou a identidade visual e os protótipos de interface do Project Alpha.
+### Dados e sistemas de gestão
 
----
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tec-dados-dark.svg"><img src="assets/tec-dados-light.svg" alt="Power BI, Excel, TOTVS PIMS"></picture>
 
-## 🛠️ Tecnologias
+### Métodos e documentação
 
-**Linguagens e web**
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tec-metodos-dark.svg"><img src="assets/tec-metodos-light.svg" alt="Scrum, IEEE 830, Markdown"></picture>
 
-<p>
-  <img src="https://img.shields.io/badge/Linguagem%20C-00599C?style=for-the-badge&logo=c&logoColor=white" alt="C" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3" />
-  <img src="https://img.shields.io/badge/Bootstrap-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap" />
-</p>
+### Bots para Discord
 
-**Ferramentas**
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tec-bots-dark.svg"><img src="assets/tec-bots-light.svg" alt="BDFD"></picture>
 
-<p>
-  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
-  <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-  <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
-  <img src="https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white" alt="VS Code" />
-  <img src="https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white" alt="Postman" />
-  <img src="https://img.shields.io/badge/Figma-F24E1E?style=for-the-badge&logo=figma&logoColor=white" alt="Figma" />
-</p>
-
-**Dados e sistemas de gestão**
-
-<p>
-  <img src="https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI" />
-  <img src="https://img.shields.io/badge/Excel-217346?style=for-the-badge&logo=microsoftexcel&logoColor=white" alt="Excel" />
-  <img src="https://img.shields.io/badge/TOTVS%20PIMS-363636?style=for-the-badge" alt="TOTVS PIMS" />
-</p>
-
-**Bots para Discord**
-
-<p>
-  <img src="https://img.shields.io/badge/BDFD-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="BDFD" />
-</p>
-
-**Próximo passo**
-
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
-</p>
-
----
+## Projetos em destaque
 
 <p align="center">
-  <i>Organizando a informação, um commit de cada vez.</i><br>
-  Aberto a feedbacks, sugestões e novas conexões.
+  <a href="https://github.com/DevNexus-ProjectAlpha/Project-alpha-Sistema-Desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-desktop-pt-dark.svg"><img src="assets/projeto-desktop-pt-light.svg" alt="Sistema Desktop" width="49%"></picture></a>
+  <a href="https://github.com/DevNexus-ProjectAlpha/Project-alpha-Bootstrap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-website-pt-dark.svg"><img src="assets/projeto-website-pt-light.svg" alt="Website" width="49%"></picture></a>
 </p>
+<p align="center">
+  <a href="https://www.linkedin.com/in/gustavo-santos-goes/details/experience/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-simulado-pt-dark.svg"><img src="assets/projeto-simulado-pt-light.svg" alt="Simulado de simbologia de tratores" width="49%"></picture></a>
+</p>
+
+<details>
+<summary><b>Sistema Desktop</b> · detalhes</summary>
+
+- Gestão interna da academia Project Alpha em **linguagem C**, com os dados gravados em arquivos binários
+- Cadastros de 9 entidades, com alterar, excluir e consultar
+- Matrícula, recebimento e cancelamento com cálculo de retenção
+- Frequência, financeiro e 7 relatórios com filtros; histórico de versões V1.0 → V3.5 em commits
+- **Minha parte:** estrutura base, integração do código da equipe, recebimento, cancelamento, frequência, financeiro, agenda, relatórios, base de dados de teste e os relatórios de instruções que orientaram a equipe
+- Projeto Integrador da Unoeste, equipe DevNexus (8 integrantes) · **nota 10** na avaliação final
+
+</details>
+
+<details>
+<summary><b>Website</b> · detalhes</summary>
+
+- Site da academia em **HTML, CSS, JavaScript e Bootstrap 5**, no ar em [projectalpha.com.br](https://www.projectalpha.com.br)
+- Matrícula online com escolha de plano e cálculo do valor; validação e máscaras de formulário, com CEP pela API ViaCEP
+- Dashboard de avaliações físicas com IMC e relatório; widget de acessibilidade e VLibras
+- **Segurança:** pesquisei as boas práticas recomendadas para sites estáticos e fui aplicando no projeto: cabeçalhos de segurança na Vercel, integridade das bibliotecas externas e pagamento que aceita só cartões de teste, para o site de demonstração não receber dados reais
+- **Minha parte:** adaptação do template à marca, página inicial e planos, matrícula com pagamento, dashboard de avaliações físicas, acessibilidade e deploy na Vercel com domínio próprio
+
+</details>
+
+<details>
+<summary><b>Simulado de simbologia de tratores</b> · detalhes</summary>
+
+- Criado por iniciativa própria durante a formação de tratorista na Cocal, para a turma estudar antes da prova
+- 36 símbolos em ordem aleatória, resposta digitada, correção automática, pontuação e lista dos itens errados no final
+- A partir do retorno da turma, reescrevi a validação das respostas: normalização de acentos, caixa, pontuação e preposições, mais distância de Levenshtein para tolerar erros de digitação
+- Submetido ao programa de melhoria contínua da Cocal e **aprovado como ideia Kaizen implementada** (NRD-000015511)
+
+</details>
+
+## Experiência
+
+**Usina Cocal** · Narandiba/SP
+
+- **Auxiliar de Colheita Agrícola – Setor de Transporte** · fev. 2025 – atual
+  - Apontamentos de manutenção no Manfro (TOTVS PIMS), dentro do programa Operador Mantenedor
+  - Pendências da frota no Power BI em ciclos de dez dias, com 100% de envio no período
+  - Ordens de Serviço, planilhas de controle e relatórios diários de operação e manutenção
+  - Ponto focal de EPIs do setor de transporte (turno B)
+- **Operador Aprendiz Tratorista (PMOA)** · dez. 2025 – jan. 2026
+  - Formação de tratorista pelo Programa Crescer+, com 48 horas de teoria e prática em campo
+  - Criei o simulado de simbologia de tratores, aprovado como ideia Kaizen
+
+## Formação e certificados
+
+- 🎓 **Unoeste** · Tecnólogo em Análise e Desenvolvimento de Sistemas · jan. 2026 – jul. 2028
+- 📜 **INFOESTE 2026** · 38ª Semana de Computação e Informática da FIPP/Unoeste (24 h) · nov. 2026
+
+## Próximos passos
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tec-proximos-dark.svg"><img src="assets/tec-proximos-light.svg" alt="Python, Java"></picture>
+
+Python e Java são os próximos da lista.
+
+---
+
+<p align="center"><i>Organizando a informação, um commit de cada vez.</i></p>
