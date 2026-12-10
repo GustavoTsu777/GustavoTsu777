@@ -1,5 +1,6 @@
 """Gera as imagens SVG do README do perfil (cabeçalho animado, ícones, botões e cards)."""
-import json, os, subprocess, base64, sys
+import json, os, subprocess, base64, sys, math
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
@@ -63,7 +64,7 @@ def salvar(nome, svg):
 # ---------------------------------------------------------------- ícones
 SI = json.loads(subprocess.check_output(['node', '-e', '''
 const s=require("simple-icons");const o={};
-for(const k of ["siC","siJavascript","siHtml5","siCss","siBootstrap","siGit","siGithub","siVercel","siPostman","siFigma","siDiscord","siPython","siOpenjdk","siGmail","siMarkdown"]) o[k]=s[k].path;
+for(const k of ["siC","siJavascript","siHtml5","siCss","siBootstrap","siGit","siGithub","siVercel","siPostman","siFigma","siDiscord","siPython","siOpenjdk","siGmail","siMarkdown","siNodedotjs","siExpress","siNpm","siNodemon"]) o[k]=s[k].path;
 console.log(JSON.stringify(o))'''], cwd=os.path.dirname(os.path.abspath(__file__))))
 
 def si(nome):
@@ -78,6 +79,12 @@ ICONES = {
     'Bootstrap': si('siBootstrap'), 'Git': si('siGit'), 'GitHub': si('siGithub'), 'Vercel': si('siVercel'),
     'Postman': si('siPostman'), 'Figma': si('siFigma'), 'BDFD': si('siDiscord'), 'Python': si('siPython'),
     'Java': si('siOpenjdk'), 'Markdown': si('siMarkdown'),
+    'Node.js': si('siNodedotjs'), 'Express': si('siExpress'), 'npm': si('siNpm'), 'Nodemon': si('siNodemon'),
+    'API REST': traco('<path d="M8 4H7a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h1M16 4h1a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-1"/><path d="M9.5 12h5M12.5 9.5 15 12l-2.5 2.5"/>'),
+    # arquivo binário: folha com a dobra e os bits 1 0 / 0 1 dentro
+    'binario': traco('<path d="M14 2.5H7a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-12z"/><path d="M14 2.5v5h5"/>'
+                     '<path d="M8.6 10.2l1-.7v4.2"/><rect x="11.6" y="9.5" width="2.6" height="4.2" rx="1.3"/>'
+                     '<rect x="8.1" y="15.3" width="2.6" height="4.2" rx="1.3"/><path d="M12.9 16l1-.7v4.2"/>'),
     'VS Code': traco('<path d="M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16"/>'),
     'Power BI': lambda cor: f'<g fill="{cor}"><rect x="3" y="13" width="4.5" height="8" rx="1.2"/><rect x="9.75" y="8" width="4.5" height="13" rx="1.2"/><rect x="16.5" y="3" width="4.5" height="18" rx="1.2"/></g>',
     'Excel': traco('<rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M3 15h18M9 3v18"/>'),
@@ -225,40 +232,225 @@ def card(arq, tema, P):
     salvar(arq, f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{P["titulo"]}"><title>{P["titulo"]}</title>'
                 f'<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="{t["a1"]}"/><stop offset="1" stop-color="{t["a2"]}"/></linearGradient><clipPath id="c"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="20"/></clipPath></defs>{"".join(els)}</svg>')
 
+
+# ---------------------------------------------------------------- cabeçalho: terminal com arte ASCII
+import cena as CENA
+from xml.sax.saxutils import escape
+
+def cabecalho_terminal(arq, tema, L):
+    """Janela de terminal: `cat gustavo.info`, `echo $STATUS` e, à direita, o canavial em ASCII."""
+    t = TEMAS[tema]; W, H = 1200, 440; x0 = 48
+    sol = '#FBBF24' if tema == 'dark' else '#C2410C'
+    arte = '#A3AFC4' if tema == 'dark' else '#6E7781'
+    img, geo = CENA.cena(); linhas = CENA.ascii_linhas(img)
+    # área da arte (à direita, atrás do texto)
+    ax, ay, aw = 592, 66, 590; cw = aw / CENA.COLS; fs = cw / .6; lh = (H - ay - 14) / CENA.ROWS
+    esc = aw / (CENA.COLS * CENA.CW)                       # pixels da cena -> pixels do SVG
+    # separa os caracteres do sol (camada dourada) do resto
+    scx, scy, srr = geo['sx'], geo['hz'], geo['sr'] * 2.05
+    base, dourado = [], []
+    for r, ln in enumerate(linhas):
+        b, g = '', ''
+        for c, ch in enumerate(ln):
+            px, py = (c + .5) * CENA.CW, (r + .5) * CENA.CH
+            if ch != ' ' and math.hypot(px - scx, py - scy) < srr and py <= scy + CENA.CH: g += ch; b += ' '
+            else: b += ch; g += ' '
+        base.append(b); dourado.append(g)
+    def camada(ls, cor, extra=''):
+        return f'<g fill="{cor}" {extra}>' + ''.join(
+            f'<text x="{ax}" y="{ay + (i + 1) * lh:.1f}" textLength="{aw}" lengthAdjust="spacingAndGlyphs" xml:space="preserve">{escape(l)}</text>'
+            for i, l in enumerate(ls) if l.strip()) + '</g>'
+    # estrelas piscando no céu vazio
+    import random; random.seed(21); estrelas = []
+    for _ in range(400):
+        r, c = random.randint(0, int(CENA.ROWS * .42)), random.randint(0, CENA.COLS - 1)
+        if linhas[r][c] == ' ' and all(abs(c - c2) > 3 or abs(r - r2) > 1 for r2, c2, _ in estrelas):
+            estrelas.append((r, c, random.choice(['.', '.', '+', '*', "'"])))
+        if len(estrelas) >= 34: break
+    est = ''.join(f'<text class="tw" x="{ax + c * cw:.1f}" y="{ay + (r + 1) * lh:.1f}" style="animation-delay:{random.uniform(0, 4):.2f}s">{escape(ch)}</text>'
+                  for r, c, ch in estrelas)
+    # fumaça saindo do escapamento
+    fx = ax + (geo['tx'] + 63.5 * geo['k']) * esc; fy = ay + (geo['base'] - 66 * geo['k']) * esc
+    fum = ''.join(f'<text class="fum" x="{fx - 2:.1f}" y="{fy:.1f}" style="animation-delay:{i * .8:.1f}s">{ch}</text>' for i, ch in enumerate('o°o'))
+    # texto do terminal (contornos)
+    T = lambda txt, x, y, f='mono', tam=17, cor=None: f'<path fill="{cor or t["txt"]}" d="{texto(txt, x, y, f, tam)}"/>'
+    usr = 'gustavo@devnexus'; wl = largura('a', 'monob', 18)
+    def prompt(y, cmd, ini, dur, idc):
+        px = x0 + largura(usr + ':~$ ', 'monob', 18)
+        n = len(cmd); ws = ';'.join(f'{wl * i:.1f}' for i in range(n + 1)); kt = ';'.join(f'{i / n:.3f}' for i in range(n + 1))
+        return (f'<g class="fade" style="animation-delay:{ini - .3:.2f}s">{T(usr, x0, y, "monob", 18, t["a1"])}{T(":", x0 + largura(usr, "monob", 18), y, "monob", 18, t["mut"])}'
+                f'{T("~", x0 + largura(usr + ":", "monob", 18), y, "monob", 18, t["a2"])}{T("$", x0 + largura(usr + ":~", "monob", 18), y, "monob", 18, t["mut"])}</g>'
+                f'<clipPath id="{idc}"><rect x="{px}" y="{y - 22}" width="0" height="30"><animate attributeName="width" values="{ws}" keyTimes="{kt}" calcMode="discrete" begin="{ini}s" dur="{dur}s" fill="freeze"/></rect></clipPath>'
+                f'<g clip-path="url(#{idc})">{T(cmd, px, y, "monob", 18)}</g>')
+    y = 112; corpo = [prompt(y, L['cmd1'], .5, .9, 'd1')]
+    kw = max(largura(k, 'mono', 17) for k, _ in L['info'])
+    y += 44
+    for i, (k, v) in enumerate(L['info']):
+        corpo.append(f'<g class="fade" style="animation-delay:{1.5 + i * .12:.2f}s"><rect x="{x0 + 2}" y="{y - 16}" width="2.5" height="22" fill="{t["a1"]}" opacity=".7"/>'
+                     f'{T(k, x0 + 18, y, "mono", 17, t["mut"])}{T(":", x0 + 30 + kw, y, "mono", 17, t["mut"])}{T(v, x0 + 52 + kw, y, "mono", 17)}</g>')
+        y += 31
+    y += 22; corpo.append(prompt(y, L['cmd2'], 2.9, .6, 'd2'))
+    y += 36; st = L['status']
+    corpo.append(f'<g class="fade" style="animation-delay:3.7s">{T(st, x0, y, "mono", 17, t["ok"])}</g>'
+                 f'<rect class="fade cursor" style="animation-delay:3.7s" x="{x0 + largura(st, "mono", 17) + 6:.1f}" y="{y - 17}" width="11" height="22" rx="1.5" fill="{t["txt"]}"/>')
+    barra_esq = texto(L['barra'], 150, 31, 'mono', 14)
+    dir_txt = L['barra_dir']; bx = W - 32; partes = []
+    for i, seg in enumerate(reversed(dir_txt)):
+        w = largura(seg, 'mono', 14); bx -= w
+        partes.append(f'<path fill="{t["txt"] if i == 0 else t["mut"]}" d="{texto(seg, bx, 31, "mono", 14)}"/>')
+        bx -= 14
+        if i < len(dir_txt) - 1: partes.append(f'<rect x="{bx:.1f}" y="18" width="1.3" height="18" fill="{t["borda"]}"/>'); bx -= 14
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{L['aria']}">
+<title>{L['aria']}</title>
+<defs>
+<clipPath id="card"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18"/></clipPath>
+<linearGradient id="mask-g" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".12" stop-color="#fff"/></linearGradient>
+<mask id="some"><rect x="{ax}" y="0" width="{aw}" height="{H}" fill="url(#mask-g)"/></mask>
+<radialGradient id="brilho" cx="{(ax + scx * esc) / W:.3f}" cy="{(ay + scy * esc * (lh / (CENA.CH * esc))) / H:.3f}" r=".32"><stop offset="0" stop-color="{sol}" stop-opacity="{.13 if tema == 'dark' else .10}"/><stop offset="1" stop-color="{sol}" stop-opacity="0"/></radialGradient>
+</defs>
+<style>
+.fade{{opacity:0;animation:entra .6s ease-out both}}
+@keyframes entra{{from{{opacity:0;transform:translateX(-8px)}}to{{opacity:1;transform:none}}}}
+.cursor{{animation:entra .1s both,pisca 1.05s steps(1) 3.8s infinite}}
+@keyframes pisca{{50%{{opacity:0}}}}
+.tw{{animation:tw 3.6s ease-in-out infinite}}
+@keyframes tw{{0%,100%{{opacity:.15}}50%{{opacity:1}}}}
+.fum{{opacity:0;animation:fum 2.4s ease-out infinite}}
+@keyframes fum{{0%{{opacity:0;transform:translate(0,0)}}20%{{opacity:.9}}100%{{opacity:0;transform:translate(-26px,-34px)}}}}
+.sol{{animation:sol 5s ease-in-out infinite}}
+@keyframes sol{{0%,100%{{opacity:.85}}50%{{opacity:1}}}}
+.arte{{animation:aparece 1.6s ease-out .2s both}}
+@keyframes aparece{{from{{opacity:0}}to{{opacity:1}}}}
+@media (prefers-reduced-motion:reduce){{.fade,.cursor,.tw,.fum,.sol,.arte{{animation:none;opacity:1}}.fum{{opacity:0}}}}
+</style>
+<g clip-path="url(#card)">
+<rect width="{W}" height="{H}" fill="{t['bg']}"/>
+<rect width="{W}" height="{H}" fill="url(#brilho)"/>
+<g class="arte" mask="url(#some)" font-family="'JetBrains Mono',Consolas,Menlo,monospace" font-size="{fs:.2f}" style="white-space:pre">
+{camada(base, arte)}
+<g class="sol">{camada(dourado, sol)}</g>
+<g fill="{t['txt']}">{est}</g>
+<g fill="{arte}" font-size="{fs * 1.3:.2f}">{fum}</g>
+</g>
+<rect width="{W}" height="50" fill="{t['panel']}"/>
+<rect y="49" width="{W}" height="1.3" fill="{t['borda']}"/>
+<circle cx="30" cy="25" r="6.5" fill="#FF5F57"/><circle cx="52" cy="25" r="6.5" fill="#FEBC2E"/><circle cx="74" cy="25" r="6.5" fill="#28C840"/>
+<path fill="{t['txt']}" d="{barra_esq}"/>
+{''.join(partes)}
+</g>
+<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="18" fill="none" stroke="{t['borda']}" stroke-width="1.5"/>
+{''.join(corpo)}
+</svg>"""
+    salvar(arq, svg)
+
+# ---------------------------------------------------------------- cards de projeto (numerados)
+def circuito(cor, W):
+    """Trilhas de circuito nos cantos do topo do card (detalhe decorativo)."""
+    trilhas = [
+        [(0, 46), (40, 46), (62, 68), (62, 120)], [(0, 92), (22, 92), (38, 108), (38, 176)], [(0, 150), (14, 150)],
+        [(W, 30), (W - 52, 30), (W - 74, 52), (W - 140, 52)], [(W, 70), (W - 30, 70), (W - 48, 88), (W - 48, 150)],
+        [(W, 118), (W - 14, 118), (W - 14, 200)], [(W - 96, 0), (W - 96, 14), (W - 112, 30)],
+    ]
+    out = []
+    for tr in trilhas:
+        out.append(f'<polyline points="{" ".join(f"{x},{y}" for x, y in tr)}" fill="none" stroke="{cor}" stroke-width="1.6" stroke-linejoin="round"/>')
+        x, y = tr[-1]; out.append(f'<circle cx="{x}" cy="{y}" r="3.6" fill="none" stroke="{cor}" stroke-width="1.6"/>')
+    for x, y in [(110, 24), (128, 24), (W - 170, 120), (W - 170, 138), (W - 188, 138)]:
+        out.append(f'<rect x="{x}" y="{y}" width="8" height="8" rx="1.5" fill="{cor}"/>')
+    return ''.join(out)
+
+def card_numerado(arq, tema, P, num):
+    t = TEMAS[tema]; W, H = 600, ALTURA_CARD; pad = 36; topo = 250
+    g = f'<defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="{t["a1"]}"/><stop offset="1" stop-color="{t["a2"]}"/></linearGradient>' \
+        f'<linearGradient id="tp" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="{t["panel2"]}"/><stop offset="1" stop-color="{t["panel"]}"/></linearGradient>' \
+        f'<radialGradient id="lz" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="{t["a1"]}" stop-opacity=".16"/><stop offset="1" stop-color="{t["a1"]}" stop-opacity="0"/></radialGradient>' \
+        f'<pattern id="pt" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="{t["grade"]}"/></pattern>' \
+        f'<clipPath id="c"><rect x="1" y="1" width="{W-2}" height="{H-2}" rx="22"/></clipPath></defs>'
+    els = [f'<g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="{t["bg"]}"/>',
+           f'<rect width="{W}" height="{topo}" fill="url(#tp)"/><rect width="{W}" height="{topo}" fill="url(#pt)"/>',
+           f'<ellipse cx="{W/2}" cy="{topo*.55}" rx="220" ry="{topo*.45}" fill="url(#lz)"/>',
+           f'<g opacity="{.9 if tema == "dark" else .8}">{circuito(t["borda"], W)}</g>',
+           f'<rect y="{topo}" width="{W}" height="1.5" fill="{t["borda"]}"/></g>',
+           f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="22" fill="none" stroke="{t["borda"]}" stroke-width="1.5"/>']
+    # selo numerado
+    rot = f'{P["rotulo"]} / {num:02d}'; wr = largura(rot, 'mono', 14) + 30
+    els.append(f'<rect x="26" y="26" width="{wr:.1f}" height="34" rx="17" fill="{t["bg"]}" fill-opacity=".6" stroke="{t["borda"]}" stroke-width="1.4"/>'
+               f'<path fill="{t["mut"]}" d="{texto(rot, 26 + wr/2, 48, "mono", 14, alinhar="middle")}"/>')
+    if P.get('selo'):
+        ws = largura(P['selo'], 'monob', 12.5, 1) + 26
+        els.append(f'<rect x="{W - 26 - ws:.1f}" y="26" width="{ws:.1f}" height="34" rx="17" fill="url(#g)" fill-opacity=".16" stroke="url(#g)" stroke-width="1.4"/>'
+                   f'<path fill="{t["a1"]}" d="{texto(P["selo"], W - 26 - ws/2, 47.5, "monob", 12.5, 1, alinhar="middle")}"/>')
+    # ícone grande no centro do topo
+    it = 116
+    els.append(icone(P['icone'], 'url(#g)', W/2 - it/2, topo/2 - it/2 + 10, it, t['panel']))
+    # textos
+    y = topo + 62
+    els.append(f'<path fill="{t["txt"]}" d="{texto(P["titulo"], pad, y, "monob", 31)}"/>')
+    y += 34
+    els.append(f'<path fill="{t["a1"]}" d="{texto(P["categoria"], pad, y, "monob", 13, 1.3)}"/>')
+    y += 42
+    for ln in quebrar(P['desc'], 'mono', 16.5, W - 2*pad):
+        els.append(f'<path fill="{t["mut"]}" d="{texto(ln, pad, y, "mono", 16.5)}"/>'); y += 26
+    cx = pad
+    for ch in P['chips']:
+        w = largura(ch, 'mono', 13.5) + 28
+        els.append(f'<rect x="{cx}" y="{H-130}" width="{w:.1f}" height="32" rx="16" fill="{t["panel2"]}" stroke="{t["borda"]}" stroke-width="1.2"/>'
+                   f'<path fill="{t["txt"]}" d="{texto(ch, cx + w/2, H-109, "mono", 13.5, alinhar="middle")}"/>')
+        cx += w + 10
+    bt = P['botao'] + '  ->'; wb = largura(bt, 'monob', 15) + 44
+    els.append(f'<rect x="{pad}" y="{H-78}" width="{wb:.1f}" height="44" rx="22" fill="url(#g)"/>'
+               f'<path fill="{t["bg"]}" d="{texto(bt, pad + wb/2, H-50.5, "monob", 15, alinhar="middle")}"/>')
+    salvar(arq, f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{P["titulo"]}"><title>{P["titulo"]}</title>{g}{"".join(els)}</svg>')
+
 # ---------------------------------------------------------------- conteúdo
 CAB = {
-    'pt': dict(nome='Gustavo Santos', sub='Estudante de Análise e Desenvolvimento de Sistemas · Unoeste',
-               status='Em busca de estágio em TI · Presidente Prudente e região',
-               chips=['C', 'Front-end', 'Power BI', 'Scrum Master'], barra='gustavotsu777@github: ~',
-               grade='um commit de cada vez', aria='Gustavo Santos, estudante de Análise e Desenvolvimento de Sistemas na Unoeste, em busca de estágio em TI'),
-    'en': dict(nome='Gustavo Santos', sub='Systems Analysis and Development student · Unoeste',
-               status='Looking for an IT internship · Presidente Prudente, Brazil',
-               chips=['C', 'Front-end', 'Power BI', 'Scrum Master'], barra='gustavotsu777@github: ~',
-               grade='one commit at a time', aria='Gustavo Santos, Systems Analysis and Development student at Unoeste, looking for an IT internship'),
+    'pt': dict(cmd1='cat gustavo.info', cmd2='echo $STATUS', status='em busca de estágio em TI',
+               barra='gustavo@devnexus: ~', barra_dir=['~', 'dev', 'narandiba/sp', '06:00'],
+               info=[('nome', 'Gustavo Santos'), ('curso', 'ADS · Unoeste (2026–2028)'), ('equipe', 'Scrum Master · DevNexus'),
+                     ('linguagens', 'C, JavaScript, HTML, CSS'), ('back-end', 'Node.js, Express, API REST'),
+                     ('dados', 'Power BI, Excel, TOTVS PIMS'), ('trabalho', 'Usina Cocal · setor de transporte')],
+               aria='Gustavo Santos, estudante de Análise e Desenvolvimento de Sistemas na Unoeste, Scrum Master da DevNexus, em busca de estágio em TI'),
+    'en': dict(cmd1='cat gustavo.info', cmd2='echo $STATUS', status='looking for an IT internship',
+               barra='gustavo@devnexus: ~', barra_dir=['~', 'dev', 'narandiba/sp', '06:00'],
+               info=[('name', 'Gustavo Santos'), ('course', 'Systems Analysis & Dev. · Unoeste'), ('team', 'Scrum Master · DevNexus'),
+                     ('languages', 'C, JavaScript, HTML, CSS'), ('back-end', 'Node.js, Express, REST APIs'),
+                     ('data', 'Power BI, Excel, TOTVS PIMS'), ('work', 'Usina Cocal · transport sector')],
+               aria='Gustavo Santos, Systems Analysis and Development student at Unoeste, Scrum Master at DevNexus, looking for an IT internship'),
 }
-PROJ = {
-    'desktop': {
-        'pt': dict(icone='terminal', sobre='PROJECT ALPHA · DEVNEXUS', onde='Projeto Integrador · Unoeste', titulo='Sistema Desktop',
-                   desc='Gestão interna da academia em linguagem C, com os dados gravados em arquivos binários.', chips=['C', 'Arquivos binários', '7 relatórios']),
-        'en': dict(icone='terminal', sobre='PROJECT ALPHA · DEVNEXUS', onde='Capstone project · Unoeste', titulo='Desktop System',
-                   desc='Internal management system for the gym, written in C with data stored in binary files.', chips=['C', 'Binary files', '7 reports']),
-    },
-    'website': {
-        'pt': dict(icone='web', sobre='PROJECT ALPHA · DEVNEXUS', onde='projectalpha.com.br', titulo='Website',
-                   desc='Site da academia com matrícula online, dashboard de avaliações físicas e acessibilidade.', chips=['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Vercel']),
-        'en': dict(icone='web', sobre='PROJECT ALPHA · DEVNEXUS', onde='projectalpha.com.br', titulo='Website',
-                   desc='Gym website with online enrollment, a fitness assessment dashboard and accessibility.', chips=['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Vercel']),
-    },
-    'simulado': {
-        'pt': dict(icone='trator', sobre='USINA COCAL · KAIZEN', onde='Programa Crescer+ (PMOA)', titulo='Simulado de simbologia de tratores',
-                   desc='Simulado web para a turma estudar os 36 símbolos dos painéis, com correção automática.', chips=['JavaScript', 'Levenshtein', 'Kaizen']),
-        'en': dict(icone='trator', sobre='USINA COCAL · KAIZEN', onde='Crescer+ program (PMOA)', titulo='Tractor symbols practice test',
-                   desc='Web practice test for the class to study the 36 dashboard symbols, with automatic grading.', chips=['JavaScript', 'Levenshtein', 'Kaizen']),
-    },
-}
+PROJ = [
+    ('pi1', {
+        'pt': dict(rotulo='PROJETO', icone='C', selo='SOLO', titulo='Sistema Desktop · PI 1', categoria='PROJETO INTEGRADOR I · LINGUAGEM C',
+                   desc='Escrito sozinho e sem IA, quando a turma só tinha visto vetores e laços — sem struct, sem funções. O sistema inteiro ficou no main, com vetores paralelos. 28 versões em 19 dias.',
+                   chips=['C', 'Vetores', '28 versões'], botao='Ver repositório'),
+        'en': dict(rotulo='PROJECT', icone='C', selo='SOLO', titulo='Desktop System · PI 1', categoria='CAPSTONE PROJECT I · C LANGUAGE',
+                   desc='Written alone and without AI, when the class had only seen arrays and loops — no structs, no functions. The whole system lives in main, with parallel arrays. 28 versions in 19 days.',
+                   chips=['C', 'Arrays', '28 versions'], botao='View repository')}),
+    ('pi2', {
+        'pt': dict(rotulo='PROJETO', icone='binario', selo='EQUIPE', titulo='Sistema Desktop · PI 2', categoria='PROJETO INTEGRADOR II · LINGUAGEM C',
+                   desc='Mesmo sistema, agora em equipe e com persistência em arquivos binários: 9 entidades, cálculo de retenção no cancelamento e 7 relatórios com filtros. Nota 10 na avaliação final.',
+                   chips=['C', 'Arquivos binários', '7 relatórios'], botao='Ver repositório'),
+        'en': dict(rotulo='PROJECT', icone='binario', selo='TEAM', titulo='Desktop System · PI 2', categoria='CAPSTONE PROJECT II · C LANGUAGE',
+                   desc='Same system, now as a team and with persistence in binary files: 9 entities, retention fee on cancellation and 7 filtered reports. Final grade 10/10.',
+                   chips=['C', 'Binary files', '7 reports'], botao='View repository')}),
+    ('website', {
+        'pt': dict(rotulo='PROJETO', icone='web', selo='EQUIPE', titulo='Website · PI 2', categoria='PROJETO INTEGRADOR II · WEB',
+                   desc='No ar com domínio próprio. Matrícula online com cálculo de plano e CEP via ViaCEP, dashboard de avaliações físicas e acessibilidade com VLibras.',
+                   chips=['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Vercel'], botao='Ver repositório'),
+        'en': dict(rotulo='PROJECT', icone='web', selo='TEAM', titulo='Website · PI 2', categoria='CAPSTONE PROJECT II · WEB',
+                   desc='Live with its own domain. Online enrollment with plan pricing and address lookup via ViaCEP, fitness assessment dashboard and accessibility with VLibras.',
+                   chips=['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Vercel'], botao='View repository')}),
+    ('simulado', {
+        'pt': dict(rotulo='PROJETO', icone='trator', selo='SOLO', titulo='Simulado de tratores', categoria='USINA COCAL · PROGRAMA CRESCER+',
+                   desc='36 símbolos em ordem aleatória, correção automática e distância de Levenshtein para tolerar erro de digitação. Virou ideia Kaizen aprovada na Cocal.',
+                   chips=['JavaScript', 'Levenshtein', 'Kaizen'], botao='Ver no LinkedIn'),
+        'en': dict(rotulo='PROJECT', icone='trator', selo='SOLO', titulo='Tractor symbols test', categoria='USINA COCAL · CRESCER+ PROGRAM',
+                   desc='36 symbols in random order, automatic grading and Levenshtein distance to tolerate typos. Became an approved Kaizen idea at Cocal.',
+                   chips=['JavaScript', 'Levenshtein', 'Kaizen'], botao='View on LinkedIn')}),
+]
 LINHAS = {
     'linguagens': ['C', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap'],
-    'ferramentas': ['Git', 'GitHub', 'Vercel', 'VS Code', 'Postman', 'Figma'],
+    'backend': ['Node.js', 'Express', 'API REST'],
+    'ferramentas': ['Git', 'GitHub', 'npm', 'Nodemon', 'Vercel', 'VS Code', 'Postman', 'Figma'],
     'dados': ['Power BI', 'Excel', 'TOTVS PIMS'],
     'metodos': ['Scrum', 'IEEE 830', 'Markdown'],
     'bots': ['BDFD'],
@@ -267,10 +459,12 @@ LINHAS = {
 BOTOES = {'linkedin': ('LinkedIn', 'LinkedIn'), 'email': ('Gmail', 'E-mail'), 'site': ('web', 'projectalpha.com.br'), 'devnexus': ('GitHub', 'DevNexus')}
 ICONES['Gmail'] = si('siGmail')
 
+# mesma altura para todos os cards: cabe o texto mais longo
+ALTURA_CARD = 250 + 138 + 26 * max(len(quebrar(P[lg]['desc'], 'mono', 16.5, 528)) for _, P in PROJ for lg in P) + 150
 for tema in TEMAS:
     for lg in CAB:
-        cabecalho(f'header-{lg}-{tema}.svg', tema, CAB[lg])
-        for k, P in PROJ.items(): card(f'projeto-{k}-{lg}-{tema}.svg', tema, P[lg])
+        cabecalho_terminal(f'header-{lg}-{tema}.svg', tema, CAB[lg])
+        for i, (k, P) in enumerate(PROJ, 1): card_numerado(f'projeto-{k}-{lg}-{tema}.svg', tema, P[lg], i)
     for k, nomes in LINHAS.items(): linha_icones(f'tec-{k}-{tema}.svg', nomes, tema)
     for k, (ic, rot) in BOTOES.items(): botao(f'btn-{k}-{tema}.svg', ic, rot, tema)
 print('ok', len(os.listdir(OUT)))

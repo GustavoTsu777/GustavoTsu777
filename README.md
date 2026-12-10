@@ -7,7 +7,7 @@
 <a href="https://www.projectalpha.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg"><img src="assets/btn-site-light.svg" alt="projectalpha.com.br"></picture></a>
 <a href="https://github.com/DevNexus-ProjectAlpha"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-devnexus-dark.svg"><img src="assets/btn-devnexus-light.svg" alt="DevNexus"></picture></a>
 
-**Português** · [English](README.en.md)
+**Português** · [English](README.en.md) · [Versão antiga](README.old.md)
 
 </div>
 
@@ -29,9 +29,18 @@ No curso, sou **Scrum Master da DevNexus**, equipe de oito integrantes do Projet
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tec-linguagens-dark.svg"><img src="assets/tec-linguagens-light.svg" alt="C, JavaScript, HTML5, CSS3, Bootstrap"></picture>
 
+### Back-end
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tec-backend-dark.svg"><img src="assets/tec-backend-light.svg" alt="Node.js, Express, API REST"></picture>
+
+- **Node.js:** JavaScript rodando no servidor
+- **Express:** rotas, middleware, Router, POST, parâmetros e página 404
+- **API REST / HTTP:** GET, POST, PUT, DELETE e status codes
+- **npm** para gerenciar os pacotes e **Nodemon** para reiniciar o servidor sozinho a cada alteração
+
 ### Ferramentas
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tec-ferramentas-dark.svg"><img src="assets/tec-ferramentas-light.svg" alt="Git, GitHub, Vercel, VS Code, Postman, Figma"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tec-ferramentas-dark.svg"><img src="assets/tec-ferramentas-light.svg" alt="Git, GitHub, npm, Nodemon, Vercel, VS Code, Postman, Figma"></picture>
 
 ### Dados e sistemas de gestão
 
@@ -48,15 +57,27 @@ No curso, sou **Scrum Master da DevNexus**, equipe de oito integrantes do Projet
 ## Projetos em destaque
 
 <p align="center">
-  <a href="https://github.com/DevNexus-ProjectAlpha/Project-alpha-Sistema-Desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-desktop-pt-dark.svg"><img src="assets/projeto-desktop-pt-light.svg" alt="Sistema Desktop" width="49%"></picture></a>
-  <a href="https://github.com/DevNexus-ProjectAlpha/Project-alpha-Bootstrap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-website-pt-dark.svg"><img src="assets/projeto-website-pt-light.svg" alt="Website" width="49%"></picture></a>
+  <a href="https://github.com/GustavoTsu777/Project-Alpha-Projeto-Integrado-I-"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-pi1-pt-dark.svg"><img src="assets/projeto-pi1-pt-light.svg" alt="Sistema Desktop · PI 1" width="49%"></picture></a>
+  <a href="https://github.com/DevNexus-ProjectAlpha/Project-alpha-Sistema-Desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-pi2-pt-dark.svg"><img src="assets/projeto-pi2-pt-light.svg" alt="Sistema Desktop · PI 2" width="49%"></picture></a>
 </p>
 <p align="center">
+  <a href="https://github.com/DevNexus-ProjectAlpha/Project-alpha-Bootstrap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-website-pt-dark.svg"><img src="assets/projeto-website-pt-light.svg" alt="Website · PI 2" width="49%"></picture></a>
   <a href="https://www.linkedin.com/in/gustavo-santos-goes/details/experience/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-simulado-pt-dark.svg"><img src="assets/projeto-simulado-pt-light.svg" alt="Simulado de simbologia de tratores" width="49%"></picture></a>
 </p>
 
 <details>
-<summary><b>Sistema Desktop</b> · detalhes</summary>
+<summary><b>Sistema Desktop · PI 1</b> · detalhes</summary>
+
+- Primeira versão do sistema da academia Project Alpha em **linguagem C**, feita **sozinho e sem IA**, só com pesquisa e o conteúdo das aulas
+- O enunciado não permitia `struct` nem funções próprias, porque a turma ainda não tinha visto: o sistema inteiro fica no `main`, com vetores paralelos e laços de repetição
+- Cadastros de instrutores, alunos e modalidades com validações; exclusão pelo CPF conferindo o vencimento; agendamento de avaliação física e relatórios
+- Histórico completo no GitHub: 28 versões, de 10 a 29/05/2026, cada uma com a data em que foi salva
+- Projeto Integrador I da Unoeste
+
+</details>
+
+<details>
+<summary><b>Sistema Desktop · PI 2</b> · detalhes</summary>
 
 - Gestão interna da academia Project Alpha em **linguagem C**, com os dados gravados em arquivos binários
 - Cadastros de 9 entidades, com alterar, excluir e consultar
@@ -68,7 +89,7 @@ No curso, sou **Scrum Master da DevNexus**, equipe de oito integrantes do Projet
 </details>
 
 <details>
-<summary><b>Website</b> · detalhes</summary>
+<summary><b>Website · PI 2</b> · detalhes</summary>
 
 - Site da academia em **HTML, CSS, JavaScript e Bootstrap 5**, no ar em [projectalpha.com.br](https://www.projectalpha.com.br)
 - Matrícula online com escolha de plano e cálculo do valor; validação e máscaras de formulário, com CEP pela API ViaCEP

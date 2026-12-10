@@ -7,7 +7,7 @@
 <a href="https://www.projectalpha.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-site-dark.svg"><img src="assets/btn-site-light.svg" alt="projectalpha.com.br"></picture></a>
 <a href="https://github.com/DevNexus-ProjectAlpha"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-devnexus-dark.svg"><img src="assets/btn-devnexus-light.svg" alt="DevNexus"></picture></a>
 
-[Português](README.md) · **English**
+[Português](README.md) · **English** · [Old version](README.en.old.md)
 
 </div>
 
@@ -29,9 +29,18 @@ In college, I'm the **Scrum Master of DevNexus**, an eight-person capstone team 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/tec-linguagens-dark.svg"><img src="assets/tec-linguagens-light.svg" alt="C, JavaScript, HTML5, CSS3, Bootstrap"></picture>
 
+### Back-end
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tec-backend-dark.svg"><img src="assets/tec-backend-light.svg" alt="Node.js, Express, API REST"></picture>
+
+- **Node.js:** JavaScript on the server
+- **Express:** routes, middleware, Router, POST, route params and 404 page
+- **REST API / HTTP:** GET, POST, PUT, DELETE and status codes
+- **npm** to manage packages and **Nodemon** to restart the server automatically on every change
+
 ### Tools
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tec-ferramentas-dark.svg"><img src="assets/tec-ferramentas-light.svg" alt="Git, GitHub, Vercel, VS Code, Postman, Figma"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/tec-ferramentas-dark.svg"><img src="assets/tec-ferramentas-light.svg" alt="Git, GitHub, npm, Nodemon, Vercel, VS Code, Postman, Figma"></picture>
 
 ### Data and management systems
 
@@ -48,15 +57,27 @@ In college, I'm the **Scrum Master of DevNexus**, an eight-person capstone team 
 ## Featured projects
 
 <p align="center">
-  <a href="https://github.com/DevNexus-ProjectAlpha/Project-alpha-Sistema-Desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-desktop-en-dark.svg"><img src="assets/projeto-desktop-en-light.svg" alt="Desktop System" width="49%"></picture></a>
-  <a href="https://github.com/DevNexus-ProjectAlpha/Project-alpha-Bootstrap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-website-en-dark.svg"><img src="assets/projeto-website-en-light.svg" alt="Website" width="49%"></picture></a>
+  <a href="https://github.com/GustavoTsu777/Project-Alpha-Projeto-Integrado-I-"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-pi1-en-dark.svg"><img src="assets/projeto-pi1-en-light.svg" alt="Desktop System · PI 1" width="49%"></picture></a>
+  <a href="https://github.com/DevNexus-ProjectAlpha/Project-alpha-Sistema-Desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-pi2-en-dark.svg"><img src="assets/projeto-pi2-en-light.svg" alt="Desktop System · PI 2" width="49%"></picture></a>
 </p>
 <p align="center">
+  <a href="https://github.com/DevNexus-ProjectAlpha/Project-alpha-Bootstrap"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-website-en-dark.svg"><img src="assets/projeto-website-en-light.svg" alt="Website · PI 2" width="49%"></picture></a>
   <a href="https://www.linkedin.com/in/gustavo-santos-goes/details/experience/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/projeto-simulado-en-dark.svg"><img src="assets/projeto-simulado-en-light.svg" alt="Tractor symbols practice test" width="49%"></picture></a>
 </p>
 
 <details>
-<summary><b>Desktop System</b> · details</summary>
+<summary><b>Desktop System · PI 1</b> · details</summary>
+
+- First version of the Project Alpha gym system in **C**, built **alone and without AI**, using only research and what we had seen in class
+- The assignment did not allow `struct` or custom functions, since the class had not covered them yet: the whole system lives in `main`, with parallel arrays and loops
+- Records for instructors, students and activities with validation; removal by CPF after checking the due date; fitness assessment scheduling and reports
+- Full history on GitHub: 28 versions, from May 10 to 29, 2026, each dated when it was saved
+- Unoeste Capstone Project I
+
+</details>
+
+<details>
+<summary><b>Desktop System · PI 2</b> · details</summary>
 
 - Internal management system for the Project Alpha gym, written in **C** with data stored in binary files
 - Records for 9 entities, with edit, delete and search
@@ -68,7 +89,7 @@ In college, I'm the **Scrum Master of DevNexus**, an eight-person capstone team 
 </details>
 
 <details>
-<summary><b>Website</b> · details</summary>
+<summary><b>Website · PI 2</b> · details</summary>
 
 - Gym website in **HTML, CSS, JavaScript and Bootstrap 5**, live at [projectalpha.com.br](https://www.projectalpha.com.br)
 - Online enrollment with plan selection and price calculation; form validation and masks, with address lookup through the ViaCEP API
