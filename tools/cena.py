@@ -122,3 +122,108 @@ def estrelas(linhas, n=26, seed=11):
 if __name__ == '__main__':
     img, _ = cena(); img.save('/tmp/claude-0/s/185625445648/scratchpad/readme/cena.png')
     for l in ascii_linhas(img): print(l)
+
+
+# ======================================================================== versão 3 (card do perfil)
+# Cena em camadas separadas (campo, trator, sol), para cada uma ter sua cor no SVG.
+def _novo(W, H, S):
+    img = Image.new('L', (W * S, H * S), 0); return img, ImageDraw.Draw(img)
+
+def cena_trator(cols, rows, cw=5, ch=9):
+    """Devolve {camada: imagem} do trator em traço claro, campo em perspectiva tracejado e sol listrado."""
+    import numpy as np
+    W, H, S = cols * cw, rows * ch, 3
+    hz = int(H * S * .50)                                    # horizonte
+    sx, sr = int(W * S * .80), int(H * S * .11)              # sol
+    # ---- campo: linhas tracejadas saindo do ponto de fuga + horizonte pontilhado
+    campo, d = _novo(W, H, S)
+    for i in range(-60, 61):
+        x_long = sx + i * 34 * S
+        for k in range(40):                                  # traços que crescem com a distância
+            t0, t1 = k / 40, (k + .55) / 40
+            p = lambda t: (sx + (x_long - sx) * t ** 1.5, hz + (H * S - hz) * t ** 1.5)
+            d.line([p(t0), p(t1)], fill=int(70 + 160 * t1), width=max(S, int(S * 1.6 * t1)))
+    for x in range(0, W * S, 4 * S):                         # pontos do horizonte
+        d.ellipse([x, hz - S, x + 2 * S, hz + S], fill=120)
+    random.seed(8)                                           # nuvens de pontos no céu
+    for _ in range(7):
+        cx, cy, rx = random.randint(0, W * S), random.randint(int(hz * .15), int(hz * .8)), random.randint(18, 40) * S
+        for j in range(5):
+            yy = cy + j * 3 * S - 6 * S; w = rx * (1 - abs(j - 2) / 3)
+            for xx in range(int(cx - w), int(cx + w), 4 * S): d.ellipse([xx, yy, xx + S * 1.6, yy + S * 1.6], fill=110)
+    # ---- sol: disco listrado + raios
+    sol, d = _novo(W, H, S)
+    for i, y in enumerate(range(hz - sr, hz, max(4 * S, sr // 6))):
+        meia = math.sqrt(max(0, sr ** 2 - (hz - y) ** 2))
+        d.rectangle([sx - meia, y, sx + meia, y + max(2 * S, sr // 10)], fill=255)
+    for a in range(-80, 81, 10):
+        ang = math.radians(a - 90); r1, r2 = sr * 1.25, sr * (1.75 + .35 * (a % 20 == 0))
+        d.line([(sx + math.cos(ang) * r1, hz + math.sin(ang) * r1), (sx + math.cos(ang) * r2, hz + math.sin(ang) * r2)], fill=230, width=S * 2)
+    for x in range(int(sx - sr * 2.4), int(sx + sr * 2.4), 4 * S):   # horizonte dourado perto do sol
+        d.ellipse([x, hz - S, x + 2 * S, hz + S], fill=220)
+    # ---- trator (contorno claro, vista lateral, virado para o sol)
+    trat, d = _novo(W, H, S)
+    base = int(H * S * .84); tx = int(W * S * .12); k = S * W / 600 * 2.3
+    P = lambda x, y: (tx + x * k, base - y * k)
+    L = lambda pts, w=2.2: d.line([P(*p) for p in pts], fill=255, width=int(S * w), joint='curve')
+    def anel(cx, cy, r, w=2.2): d.ellipse([*P(cx - r, cy + r), *P(cx + r, cy - r)], outline=255, width=int(S * w))
+    def roda(cx, cy, r):
+        anel(cx, cy, r, 2.6); anel(cx, cy, r * .78, 1.4); anel(cx, cy, r * .42, 2); anel(cx, cy, r * .14, 2)
+        for a in range(0, 360, 20):                          # garras
+            ang = math.radians(a)
+            d.line([P(cx + math.cos(ang) * r * .8, cy + math.sin(ang) * r * .8), P(cx + math.cos(ang) * r * 1.06, cy + math.sin(ang) * r * 1.06)], fill=255, width=int(S * 1.6))
+    L([(16, 26), (16, 50), (102, 50), (110, 44), (112, 26), (16, 26)])        # chassi/capô
+    for i in range(5): L([(98, 30 + i * 4), (110, 30 + i * 4)], 1.2)         # grade
+    L([(60, 50), (60, 54), (104, 54), (104, 50)], 1.6)                       # tampa do capô
+    L([(20, 50), (24, 104), (64, 104), (66, 50)])                            # cabine
+    L([(14, 104), (72, 104), (72, 110), (14, 110), (14, 104)])               # teto
+    L([(28, 56), (31, 98), (42, 98), (42, 56), (28, 56)], 1.4)               # vidros
+    L([(48, 56), (48, 98), (60, 98), (61, 56), (48, 56)], 1.4)
+    L([(84, 54), (84, 84)], 2.6); L([(82, 84), (87, 84)], 2)                 # escapamento
+    L([(26, 66), (34, 66)], 1.2)                                             # maçaneta
+    roda(30, 32, 32); roda(98, 17, 17)
+    L([(-2, 66), (6, 66), (6, 50)], 1.8)                                     # paralama traseiro
+    nuvem = (geo := dict(tx=tx / S, base=base / S, k=k / S, cano=(84.5, 86), sx=sx / S, hz=hz / S, sr=sr / S))
+    camadas = {}
+    for nome, im in (('campo', campo), ('sol', sol), ('trator', trat)):
+        camadas[nome] = im.filter(ImageFilter.GaussianBlur(S * .45)).resize((W, H), Image.LANCZOS)
+    # o trator tapa o campo atrás dele (silhueta)
+    sil, d = _novo(W, H, S)
+    d.polygon([P(-2, 0), P(16, 66), P(20, 104), P(72, 110), P(112, 50), P(116, 0)], fill=255)
+    for (cx, cy, r) in ((30, 32, 34), (98, 17, 18)): d.ellipse([*P(cx - r, cy + r), *P(cx + r, cy - r)], fill=255)
+    camadas['silhueta'] = sil.resize((W, H), Image.LANCZOS)
+    return camadas, geo
+
+def ascii_camada(img, cols, rows, cw=5, ch=9, limiar=.2):
+    """Mesmo método da v2 (rampa + direção do traço), com grade configurável."""
+    global COLS, ROWS, CW, CH
+    salvo = (COLS, ROWS, CW, CH); COLS, ROWS, CW, CH = cols, rows, cw, ch
+    try: return ascii_linhas(img)
+    finally: COLS, ROWS, CW, CH = salvo
+
+def logo_ascii(caminho, cols, rows_max):
+    """Logo da DevNexus em ASCII: áreas cheias viram 0 e 1 (binário), separadas por cor."""
+    import numpy as np
+    im = Image.open(caminho).convert('RGBA')
+    asp = im.width / im.height
+    rows = min(rows_max, int(round(cols / asp * .6 / .55 * 5 / 9 * 1.8)))   # célula ~ 0,55 de largura/altura
+    rows = max(8, int(cols / asp * (5 / 9)))
+    a = np.asarray(im.resize((cols * 4, rows * 4), Image.LANCZOS), dtype=float)
+    random.seed(4); camadas = {'branco': [], 'azul': [], 'marinho': []}
+    for r in range(rows):
+        linha = {k: '' for k in camadas}
+        for c in range(cols):
+            cel = a[r * 4:(r + 1) * 4, c * 4:(c + 1) * 4]; al = cel[..., 3].mean() / 255
+            ch = ' '
+            if al > .55: ch = random.choice('01')
+            elif al > .2: ch = '.'
+            cor = None
+            if ch != ' ':
+                px = cel[cel[..., 3] > 100][:, :3]
+                if len(px):
+                    rr, gg, bb = px.mean(axis=0)
+                    cor = 'branco' if min(rr, gg, bb) > 170 else 'marinho' if bb < 150 else 'azul'
+                else: cor = 'azul'
+            for k in camadas: linha[k] += ch if k == cor else ' '
+        for k in camadas: camadas[k].append(linha[k])
+    return camadas, rows
